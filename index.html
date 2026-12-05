@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RiemannChow 的作品 · 自己亲手写、持续打磨的开源作品集</title>
-  <meta name="description" content="三个从零搭起来的开源项目：agent-hub —— 会查数据、会画卡片的对话式 AI Agent；GroveMQ —— 面向 AI / IoT / 车联网的 Go MQTT Broker；SpeakBuddy —— 打开网页就能练的英语口语私教。代码、文档与设计取舍都在 GitHub 上。">
+  <meta name="description" content="四个从零搭起来的开源项目：agent-hub —— 会查数据、会画卡片的对话式 AI Agent；GroveMQ —— 面向 AI / IoT / 车联网的 Go MQTT Broker；GroveMQ Lab —— 浏览器里的 MQTT 测试工作台；SpeakBuddy —— 打开网页就能练的英语口语私教。代码、文档与设计取舍都在 GitHub 上。">
   <meta name="theme-color" content="#faf8f4">
   <meta property="og:title" content="RiemannChow 的作品 · 自己亲手写、持续打磨的开源作品集">
   <meta property="og:description" content="agent-hub、GroveMQ 与 SpeakBuddy：三个真能跑起来的开源项目。">
@@ -64,6 +64,9 @@
           <a class="hi" style="--tc:#3ddc97; --r:-5deg; --y:4px" href="./projects/grovemq/" aria-label="打开 GroveMQ 详情页" data-i18n-label="home.icon.mq">
             <img src="./assets/grovemq.svg" alt="">
           </a>
+          <a class="hi" style="--tc:#d97706; --r:-3deg; --y:3px" href="./projects/grovemq-lab/" aria-label="打开 GroveMQ Lab 详情页" data-i18n-label="home.icon.lab">
+            <img src="./assets/grovemq-lab.svg" alt="">
+          </a>
           <a class="hi" style="--tc:#635bff; --r:-2deg; --y:2px" href="./projects/speak-buddy/" aria-label="打开 SpeakBuddy 详情页" data-i18n-label="home.icon.sb">
             <img src="./assets/speak-buddy.svg" alt="">
           </a>
@@ -84,7 +87,7 @@
         </div>
 
         <div class="facts">
-          <span class="fact" data-i18n="home.fact1">3 个开源项目</span>
+          <span class="fact" data-i18n="home.fact1">4 个开源项目</span>
           <span class="fact" data-i18n="home.fact3">持续更新中</span>
         </div>
       </div>
@@ -136,6 +139,28 @@
               <span><i></i>:1883 MQTT</span>
               <span><i></i>:8081 gRPC</span>
               <span><i></i>:8082 /metrics</span>
+            </div>
+          </a>
+
+          <a class="tool-card featured lead reveal" id="project-grovemq-lab" style="--tc:#d97706; --rd:.1s"
+             href="./projects/grovemq-lab/">
+            <img class="tool-icon" src="./assets/grovemq-lab.svg" alt="GroveMQ Lab 项目图标" data-i18n-alt="home.lab.alt" width="104" height="104">
+            <div class="card-body">
+              <h3>GroveMQ Lab <span class="go" aria-hidden="true">→</span> <span class="badge" data-i18n="home.lab.badge">测试工作台</span></h3>
+              <p class="desc" data-i18n="home.lab.desc">浏览器里的 MQTT 测试工作台：连接 Broker、发布订阅、抓报文，再用真实消息和报文跑 QoS 断言；发布端和订阅端可以连不同节点，A2A over MQTT 也能在一页里跑完。</p>
+              <p class="sub-desc" data-i18n="home.lab.sub">QoS 0/1/2 断言 · 报文追踪 · 跨节点路由 · A2A 实验室 · 报告导出</p>
+              <div class="tags">
+                <span class="tag" data-i18n="home.lab.tag1">原生 HTML / CSS / JS</span>
+                <span class="tag">MQTT 3.1.1 / 5.0</span>
+                <span class="tag" data-i18n="home.lab.tag3">QoS 断言</span>
+                <span class="tag" data-i18n="home.lab.tag4">A2A over MQTT</span>
+                <span class="tag">Apache-2.0</span>
+              </div>
+            </div>
+            <div class="port-stack" aria-hidden="true">
+              <span><i></i> publisher</span>
+              <span><i></i> subscriber</span>
+              <span><i></i> packets / assertions</span>
             </div>
           </a>
 

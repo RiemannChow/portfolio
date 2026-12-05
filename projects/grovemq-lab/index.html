@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GroveMQ Lab · 消息对不对，跑一遍就知道 | RiemannChow 的作品</title>
+  <meta name="description" content="GroveMQ Lab：浏览器里的 MQTT 测试工作台。连 Broker、发布订阅、抓报文、跑真实 QoS 断言与跨节点路由验证，还支持 A2A over MQTT 实验。">
+  <meta name="theme-color" content="#faf8f4">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../detail.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      document.documentElement.dataset.lang =
+        localStorage.getItem('portfolio-lang') === 'en' ? 'en' : 'zh';
+    } catch (e) {}
+  </script>
+</head>
+<body class="detail-page theme-amber" data-page="glab">
+  <a class="skip-link" href="#main" data-i18n="common.skip">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="back-link" href="../../">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+        <span data-i18n="common.back">全部项目</span>
+      </a>
+      <div class="detail-actions">
+        <a class="btn btn-primary btn-sm" href="https://github.com/GroveMQ/grovemq-lab" target="_blank" rel="noopener noreferrer" data-i18n="common.source">GitHub 源码 ↗</a>
+        <a class="btn btn-ghost btn-sm hide-sm" href="../grovemq/" data-i18n="glab.cross">GroveMQ →</a>
+        <a class="btn btn-ghost btn-sm hide-sm" href="../agent-hub/" data-i18n="glab.cross2">agent-hub →</a>
+        <div class="lang-switch" role="group" aria-label="语言切换">
+          <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============ Hero ============ -->
+    <section class="detail-hero">
+      <div class="detail-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="container detail-inner">
+        <div class="detail-copy">
+          <div class="detail-app">
+            <img src="../../assets/grovemq-lab.svg" alt="GroveMQ Lab 项目图标" data-i18n-alt="glab.iconAlt" width="68" height="68">
+            <div>
+              <div class="detail-app-name" data-i18n="glab.appName">GroveMQ Lab · MQTT 测试工作台</div>
+              <div class="detail-app-cat" data-i18n="glab.appCat">原生前端 · MQTT 5.0 · 开源</div>
+            </div>
+          </div>
+          <h1 class="hero-title" data-i18n="glab.hero.title" data-i18n-html>消息对不对，<br><em>跑一遍就知道。</em></h1>
+          <p class="hero-sub" data-i18n="glab.hero.sub">浏览器里的 MQTT 测试工作台：连接 Broker、发布订阅、抓报文，再用真实消息和报文跑 QoS 断言。发布端和订阅端可以连不同节点，跨节点路由同样能验；A2A over MQTT 的一整条链路也能在一页里跑完。</p>
+          <div class="detail-ctas">
+            <a class="btn btn-primary" href="https://github.com/GroveMQ/grovemq-lab" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4h9v9M16 4 6 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="common.cta.source">在 GitHub 看源码</span>
+            </a>
+            <a class="btn btn-ghost" href="#run" data-i18n="common.cta.run">怎么跑起来 ↓</a>
+          </div>
+          <div class="facts">
+            <span class="fact">MQTT 3.1.1 / 5.0</span>
+            <span class="fact">QoS 0 / 1 / 2</span>
+            <span class="fact" data-i18n="glab.fact3">A2A over MQTT</span>
+            <span class="fact" data-i18n="glab.fact4">零构建</span>
+          </div>
+        </div>
+
+        <div class="demo-wrap">
+          <div class="demo-panel">
+            <div class="demo-bar"><i></i><i></i><i></i><span>grovemq-lab / qos lab · run report</span></div>
+            <div class="demo-nodes">
+              <div class="demo-node"><span class="demo-dot"></span><b>publisher</b><code>ws://node-1:8083/mqtt</code><small>QoS 2</small></div>
+              <div class="demo-node"><span class="demo-dot"></span><b>subscriber</b><code>ws://node-2:8083/mqtt</code><small>QoS 2</small></div>
+            </div>
+            <div class="demo-flow">
+              <div>PUBLISH <b>lab/qos/test/{runId}</b></div>
+              <div class="demo-arrow" data-i18n="glab.demo.arrow">gRPC 路由 · 跨节点 ↓</div>
+              <div>ASSERTIONS <b class="ok">PASS / FAIL</b></div>
+            </div>
+            <div class="demo-ports">
+              <span><b>seq</b> + <b>sentAt</b></span>
+              <span><b>PUBREC</b> / PUBREL / PUBCOMP</span>
+              <span><b>AVG</b> / P99</span>
+            </div>
+            <div class="demo-note" data-i18n="glab.demo.note">界面示意 · 数据仅用于展示报告结构</div>
+          </div>
+          <div class="demo-float">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 10.5 8 14l8-9"/></svg>
+            <span data-i18n="glab.demo.float">断言来自真实消息与报文，不是模拟结果</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 为什么 ============ -->
+    <section class="detail-section alt">
+      <div class="container">
+        <div class="detail-head">
+          <span class="kicker" data-i18n="glab.why.kicker">为什么</span>
+          <h2 class="section-title" data-i18n="glab.why.title" data-i18n-html>Broker 说没问题，<br>客户端真的收到了吗？</h2>
+          <p class="section-sub" data-i18n="glab.why.sub">一条 PUBLISH 发出去很容易，QoS、跨节点、重连这些路径上的丢失、重复和乱序，光看日志看不出来。</p>
+        </div>
+        <div class="card-grid">
+          <div class="info-card">
+            <h3 data-i18n="glab.why.1h">命令行工具只验一半</h3>
+            <p data-i18n="glab.why.1p">mosquitto_pub / sub 能看收发，但拿不到每条消息的实际 QoS、握手时序和延迟分布。</p>
+          </div>
+          <div class="info-card">
+            <h3 data-i18n="glab.why.2h">跨节点更难复现</h3>
+            <p data-i18n="glab.why.2p">发布端和订阅端落在同一个节点时很容易通过；换到不同节点，路由和会话状态的问题才冒出来。</p>
+          </div>
+          <div class="info-card">
+            <h3 data-i18n="glab.why.3h">A2A 链路缺端到端检查</h3>
+            <p data-i18n="glab.why.3p">Agent Card 注册、发现、带 Response Topic 的任务调用，每一环都要单独确认，缺一个断言就可能漏掉协议错误。</p>
+          </div>
+        </div>
+        <p class="detail-transition" data-i18n="glab.why.transition" data-i18n-html>GroveMQ Lab 把「发一条消息」变成<em>可重复、可断言的测试</em>。</p>
+      </div>
+    </section>
+
+    <!-- ============ 能力 ============ -->
+    <section class="detail-section">
+      <div class="container">
+        <div class="detail-head">
+          <span class="kicker" data-i18n="glab.feat.kicker">做了什么</span>
+          <h2 class="section-title" data-i18n="glab.feat.title">从连接到断言，都在浏览器里</h2>
+          <p class="section-sub" data-i18n="glab.feat.sub">纯静态站点，MQTT.js 打包在 vendor/ 里；测试报告只存本地，不上传。</p>
+        </div>
+        <div class="card-grid">
+          <div class="info-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg></div>
+            <h3 data-i18n="glab.feat.1h">连接与发布</h3>
+            <p data-i18n="glab.feat.1p">多套 Broker 配置（WebSocket / WSS）、MQTT 3.1.1 / 5.0、认证、LWT 与会话属性；QoS 0/1/2、retain、文本 / JSON / hex 载荷和 MQTT 5 属性都能发。</p>
+          </div>
+          <div class="info-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18V9M9 18V5M14 18v-6M19 18V8"/><path d="M3 21h18"/></svg></div>
+            <h3 data-i18n="glab.feat.2h">QoS 断言引擎</h3>
+            <p data-i18n="glab.feat.2p">六套场景：QoS 0/1/2、降级、重连重投、顺序与重复检测。每条消息带 seq 与 sentAt，报告丢失、重复、乱序以及平均和 P99 延迟。</p>
+          </div>
+          <div class="info-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+            <h3 data-i18n="glab.feat.3h">报文追踪</h3>
+            <p data-i18n="glab.feat.3p">通过 MQTT.js 的 packetsend / packetreceive 捕获 CONNECT、PUBLISH、PUBACK、PUBREC / PUBREL / PUBCOMP、SUBSCRIBE 等报文，带时间戳还原握手时序。</p>
+          </div>
+          <div class="info-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="4" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M6.5 10v2.5h11V10M12 12.5V15"/></svg></div>
+            <h3 data-i18n="glab.feat.4h">跨节点路由验证</h3>
+            <p data-i18n="glab.feat.4p">发布端和订阅端选不同节点，复用同一套 QoS 引擎验证跨节点投递和延迟；共享订阅组写成 g1 就会变成 $share/g1/&lt;topic&gt;。</p>
+          </div>
+          <div class="info-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 4v3M12 17v3M4 12h3M17 12h3"/></svg></div>
+            <h3 data-i18n="glab.feat.5h">A2A over MQTT 实验室</h3>
+            <p data-i18n="glab.feat.5p">模拟 Agent 发布 Agent Card，第三方从 retained card 发现，调用方用 Response Topic + Correlation Data 发任务，六项断言逐条检查；还能测流式事件、失败语义和 $share 工作池。</p>
+          </div>
+          <div class="info-card">
+            <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l4 4v14H5z"/><path d="M9 12h7M9 16h5"/></svg></div>
+            <h3 data-i18n="glab.feat.6h">报告与命令行套件</h3>
+            <p data-i18n="glab.feat.6p">浏览器里留运行历史、断言明细和 JSON 导出；tools/ 下的 a2a-p0-smoke.mjs 与 a2a-suite.mjs 把同一条链路搬进 CI。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 跑起来 ============ -->
+    <section class="detail-section alt" id="run">
+      <div class="container">
+        <div class="detail-head">
+          <span class="kicker" data-i18n="glab.run.kicker">跑起来</span>
+          <h2 class="section-title" data-i18n="glab.run.title">三步，从连通到跑断言</h2>
+          <p class="section-sub" data-i18n="glab.run.sub">纯静态站点，不需要构建；浏览器只能用 MQTT over WebSocket，所以先给 Broker 打开网关。</p>
+        </div>
+        <div class="card-grid">
+          <div class="info-card">
+            <div class="step-num">1</div>
+            <h3 data-i18n="glab.run.1h">打开 WebSocket 网关</h3>
+            <p data-i18n="glab.run.1p">在 Broker 的 config.yaml 里设置 websocket_port，重启后浏览器连 ws://&lt;host&gt;:8083/mqtt。</p>
+            <code class="code-line">broker.websocket_port = ":8083"</code>
+          </div>
+          <div class="info-card">
+            <div class="step-num">2</div>
+            <h3 data-i18n="glab.run.2h">起一个静态服务</h3>
+            <p data-i18n="glab.run.2p">MQTT.js 已经打包在 vendor/ 里，没有 CDN 依赖，也可以直接打开 index.html。</p>
+            <code class="code-line">python3 -m http.server 8080</code>
+            <code class="code-line"><span class="cm"># </span>localhost:8080</code>
+          </div>
+          <div class="info-card">
+            <div class="step-num">3</div>
+            <h3 data-i18n="glab.run.3h">连上，然后跑测试</h3>
+            <p data-i18n="glab.run.3p">在 Connections 里测试连接，加一条 lab/# 订阅，发一条 lab/test，再去 QoS lab 选场景跑断言。</p>
+            <code class="code-line">node tools/a2a-p0-smoke.mjs --broker=mqtt://127.0.0.1:1883</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 设计取舍 ============ -->
+    <section class="detail-section">
+      <div class="container">
+        <div class="detail-head">
+          <span class="kicker" data-i18n="glab.faq.kicker">设计取舍</span>
+          <h2 class="section-title" data-i18n="glab.faq.title">几个被问过的问题</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3 data-i18n="glab.faq.1h">为什么只支持 WebSocket？</h3>
+            <p data-i18n="glab.faq.1p">浏览器不能直接用 MQTT 的 TCP 端口。工作台走 MQTT over WebSocket，Broker 需要开 websocket_port，或者在前面放一个 WebSocket 网关。默认地址是 ws://localhost:8087/mqtt。</p>
+          </div>
+          <div class="faq-item">
+            <h3 data-i18n="glab.faq.2h">测试数据会传到哪里？</h3>
+            <p data-i18n="glab.faq.2p">哪儿也不去。连接配置、样例消息和运行报告都存在当前浏览器的 localStorage，可以导出 JSON，清掉浏览器数据就没了。</p>
+          </div>
+          <div class="faq-item">
+            <h3 data-i18n="glab.faq.3h">A2A 实验室要额外配置吗？</h3>
+            <p data-i18n="glab.faq.3p">要，而且标志只在 Broker 启动时读取：a2a_registry.enabled 和 a2a_gateway.enabled 都得打开。浏览器里的实验室只走 MQTT，不碰 Dashboard 管理 API，也不需要 CORS。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 收尾 CTA ============ -->
+    <section class="detail-section">
+      <div class="container">
+        <div class="detail-cta">
+          <h2 data-i18n="glab.cta.h2">QoS、跨节点、A2A，都能在同一页里验</h2>
+          <p data-i18n="glab.cta.p">测试语义、A2A 五层测试计划和已知缺口，都写在仓库的 README 与 A2A-TESTING.md 里。</p>
+          <div class="detail-ctas">
+            <a class="btn btn-primary" href="https://github.com/GroveMQ/grovemq-lab" target="_blank" rel="noopener noreferrer" data-i18n="common.cta.sourceArrow">去 GitHub 看源码 ↗</a>
+            <a class="btn btn-ghost" href="../../" data-i18n="common.cta.back">← 返回作品集</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> RiemannChow</span>
+      <span><a href="https://github.com/GroveMQ/grovemq-lab" target="_blank" rel="noopener noreferrer" data-i18n="common.footer.repo">GitHub 仓库</a> · <a href="../../" data-i18n="common.footer.all">全部项目</a></span>
+    </div>
+  </footer>
+
+  <script src="../../i18n.js" defer></script>
+  <script src="../../script.js" defer></script>
+</body>
+</html>

@@ -27,6 +27,13 @@ body.theme-purple {
   --accent-line: rgba(99, 91, 255, .32);
   --ink-tint: rgba(99, 91, 255, .10);
 }
+body.theme-amber {
+  --accent: #d97706;
+  --accent-ink: #a45a05;
+  --accent-soft: rgba(217, 119, 6, .11);
+  --accent-line: rgba(217, 119, 6, .32);
+  --ink-tint: rgba(217, 119, 6, .10);
+}
 
 /* 覆盖首页写死的琥珀色组件 */
 .detail-page .btn-primary {

@@ -8,6 +8,7 @@ Currently featured:
 | --- | --- | --- | --- |
 | agent-hub | A conversational AI agent that queries data and renders results as structured cards | `./projects/agent-hub/` | [RiemannChow/agent-hub](https://github.com/RiemannChow/agent-hub) |
 | GroveMQ | A Go MQTT broker for AI, IoT and connected vehicles | `./projects/grovemq/` | [RiemannChow/GroveMQ](https://github.com/RiemannChow/GroveMQ) |
+| GroveMQ Lab | A browser-based MQTT workbench for QoS assertions, packet tracing and A2A tests | `./projects/grovemq-lab/` | [GroveMQ/grovemq-lab](https://github.com/GroveMQ/grovemq-lab) |
 | SpeakBuddy | A browser-based English speaking coach: interest-based placement, word-by-word pronunciation feedback and role-play | `./projects/speak-buddy/` | [riemann-chow-product/speak-buddy](https://github.com/riemann-chow-product/speak-buddy) |
 
 ## Project structure
@@ -22,6 +23,7 @@ portfolio/
 ├── assets/
 │   ├── agent-hub.svg             # Project icon (shared by home cards, icon row, detail page)
 │   ├── grovemq.svg
+│   ├── grovemq-lab.svg
 │   ├── speak-buddy.svg
 │   ├── favicon.svg
 │   ├── avatar.jpg                # Local copy of the GitHub avatar, no external request
@@ -30,6 +32,7 @@ portfolio/
 ├── projects/
 │   ├── agent-hub/index.html      # Blue-theme detail page
 │   ├── grovemq/index.html        # Green-theme detail page
+│   ├── grovemq-lab/index.html    # Amber-theme detail page
 │   └── speak-buddy/index.html    # Purple-theme detail page
 ├── .nojekyll                     # Tells Pages to skip Jekyll and publish files as-is
 ├── .gitignore
@@ -86,13 +89,13 @@ Add a plain-text `CNAME` file at the repository root containing only the domain 
 
 ## Bilingual switching
 
-The home page and both detail pages share `i18n.js`; the "中文 / EN" pill in the header is the switcher:
+The home page and all four detail pages share `i18n.js`; the "中文 / EN" pill in the header is the switcher:
 
 - HTML ships with Chinese copy by default (fully readable with JS disabled); translatable elements carry `data-i18n="key"`
 - Elements containing `<br>` / `<em>` / `<code>` also get `data-i18n-html` and are replaced via innerHTML; everything else uses textContent
 - `data-i18n-label` / `data-i18n-alt` translate aria-label and img alt
-- Both dictionaries live in the `ZH` / `EN` objects in `i18n.js`, grouped as `common.*` / `home.*` / `ah.*` / `mq.*`
-- Each page has `<body data-page="home|ah|mq">`; switching also updates `document.title` and the meta description
+- Both dictionaries live in the `ZH` / `EN` objects in `i18n.js`, grouped as `common.*` / `home.*` / `ah.*` / `mq.*` / `glab.*` / `sb.*`
+- Each page has `<body data-page="home|ah|mq|glab|sb">`; switching also updates `document.title` and the meta description
 - The choice is stored under `portfolio-lang` in `localStorage` and persists across pages; the active button automatically picks up the current page's brand color
 
 **When changing copy, edit both dictionaries** (the Chinese in HTML is only the no-JS fallback). For new copy: add `data-i18n` to the element, then add the same key to both `ZH` and `EN`. Commands, version numbers and protocol names stay untranslated.
@@ -108,9 +111,9 @@ Replace both images together when updating the QR code. The crop finds the colou
 
 ## Project detail pages
 
-All three pages share `detail.css`; the layout follows `product.yao-yang.cn/tools/news/`:
+All four pages share `detail.css`; the layout follows `product.yao-yang.cn/tools/news/`:
 
-1. **Header**: "‹ All projects" back link on the left, GitHub source + cross-links to the other two projects on the right
+1. **Header**: "‹ All projects" back link on the left, GitHub source + cross-links to other projects on the right
 2. **Hero**: copy on the left (icon / name / two-line title with the second line in the brand color / description / CTAs / tags), a dark UI mock panel with a floating label on the right; diagonal light stripes in the background
 3. **Why**: three pain-point cards plus a transition line
 4. **What it does**: six capability cards with inline SVG icons
@@ -118,9 +121,9 @@ All three pages share `detail.css`; the layout follows `product.yao-yang.cn/tool
 6. **Design trade-offs / Before production**: Q&A cards
 7. **Closing CTA + footer**: both keep a GitHub source link
 
-The brand color comes from `<body class="detail-page theme-blue">` (or `theme-green`, `theme-purple`); change the `--accent` variables in `detail.css` to swap it. `theme-*` on the body overrides the amber buttons and kicker hardcoded for the home page.
+The brand color comes from `<body class="detail-page theme-blue">` (or `theme-green`, `theme-purple`, `theme-amber`); change the `--accent` variables in `detail.css` to swap it. `theme-*` on the body overrides the amber buttons and kicker hardcoded for the home page.
 
-The bar chart, hit list, cluster nodes, routing flow and word-alignment results inside the dark panel are **pure HTML/CSS illustrations**, not screenshots; the panel is labelled "UI illustration" so it can't be mistaken for live data. All copy on the three pages comes from the corresponding repositories' READMEs, source code and descriptions.
+The bar chart, hit list, cluster nodes, routing flow and word-alignment results inside the dark panel are **pure HTML/CSS illustrations**, not screenshots; the panel is labelled "UI illustration" so it can't be mistaken for live data. All copy on the four pages comes from the corresponding repositories' READMEs, source code and descriptions.
 
 ## Maintenance
 
@@ -151,13 +154,13 @@ Cards are full-width `.lead` by default. Drop the `lead` class for two small car
 - **All page copy**: the `ZH` and `EN` dictionaries in `i18n.js` — edit both; the Chinese in HTML is only the no-JS fallback
 - Bio: key `home.about.bio`; WeChat card: keys `home.qr.*`
 - Home theme color: `--accent` in `:root` at the top of `styles.css`, plus the `.hero-title em` gradient
-- Detail brand colors: `body.theme-blue` / `body.theme-green` / `body.theme-purple` in `detail.css`
+- Detail brand colors: `body.theme-blue` / `body.theme-green` / `body.theme-purple` / `body.theme-amber` in `detail.css`
 - Avatar / QR code: replace `assets/avatar.jpg`, `assets/wechat-qr.jpg`, `assets/wechat-qr-code.jpg` (keep the filenames)
 - The footer year is updated by `script.js`; no manual edit needed
 
 ## Notes
 
-- Home and detail copy is based on the three repositories' READMEs, source code and descriptions — no invented features, licenses or benchmark numbers.
+- Home and detail copy is based on the four repositories' READMEs, source code and descriptions — no invented features, licenses or benchmark numbers.
 - The dark product panels are HTML/CSS UI illustrations and are labelled as such, so they aren't mistaken for real screenshots or load-test data.
 - Content is written directly in HTML (not rendered by JS) for search engines and offline preview; bilingual switching only replaces existing copy and never changes the DOM structure.
 - The site supports Chinese and English, with the choice stored in `localStorage`; with JS disabled it stays fully readable in Chinese.
